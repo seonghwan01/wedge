@@ -5,6 +5,7 @@ import com.wedge.run.domain.ReportStatus;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public record ReportSummaryResponse(
@@ -15,8 +16,8 @@ public record ReportSummaryResponse(
         ReportFormat format,
         ReportStatus status,
         BigDecimal frictionScore,
-        Object summary,
-        Object decisionMap,
+        Map<String, Object> summary,
+        List<DecisionMapItemResponse> decisionMap,
         List<ReportTopFindingResponse> topFindings,
         OffsetDateTime createdAt
 ) {
